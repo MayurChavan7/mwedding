@@ -14,7 +14,7 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavio
 *{box-sizing:border-box;margin:0}
 body{font-family:'Mukta','Noto Sans Devanagari',sans-serif;color:var(--ink);line-height:1.8;overflow-x:hidden;
 background:var(--bg) radial-gradient(circle at 20% 10%,var(--bg2) 0,transparent 40%),radial-gradient(circle at 85% 60%,var(--bg2) 0,transparent 35%)}
-h1,h2,h3,.yatra{font-family:'Tiro Devanagari Marathi','Mukta',serif;font-weight:400}
+h1,h2,h3,.yatra{font-family:'Tiro Devanagari Marathi','Mukta',serif;font-weight:600}
 .en-on{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.08em;letter-spacing:.01em}
 section{padding:84px 20px;max-width:1040px;margin:auto;text-align:center;position:relative}
 .eyebrow{color:var(--gold);letter-spacing:.14em;font-size:15px}
@@ -330,6 +330,280 @@ p,.ti p,.person p,.venue .addr,details p{line-height:1.8}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* =========================================================
+   FINAL MOBILE-FIRST WEDDING DESIGN
+   Clear names, compact hero, warm ivory / wine / antique gold
+   ========================================================= */
+:root{
+  --bg:#fffaf0;
+  --bg2:#f5ead7;
+  --ink:#3f1724;
+  --soft:#72505a;
+  --maroon:#7e1d3a;
+  --gold:#a87924;
+  --gold2:#dfc17a;
+  --card:#fffdf8;
+  --line:#e7d6b2;
+  --shadow:rgba(74,22,39,.10);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Mukta','Noto Sans Devanagari',sans-serif;
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,.shree,.eyebrow,.lbl{
+  font-family:'Tiro Devanagari Marathi','Mukta',serif;
+  font-weight:600;
+}
+h2{
+  color:var(--maroon);
+  font-size:clamp(27px,4vw,38px);
+  line-height:1.35;
+}
+p{line-height:1.75}
+a,button{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #c69a45;
+  outline-offset:3px;
+}
+
+/* A shorter, centred first screen */
+#hero{
+  min-height:100svh;
+  height:auto;
+  padding:clamp(82px,10vh,112px) 18px 52px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(232,207,151,.20),transparent 58%),
+    linear-gradient(180deg,#fffaf0 0%,#fffdf8 58%,#f9f0df 100%);
+}
+#hero .torana{opacity:.92}
+#hero .mandala{
+  width:min(94vw,490px);
+  top:54%;
+  opacity:.075;
+  color:#a87924;
+  z-index:-1;
+}
+#hero #sky{opacity:.35}
+#hero .hero-in{
+  width:min(100%,680px);
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(7px,1.3vh,13px);
+  text-align:center;
+  z-index:3;
+}
+#hero .shree{
+  color:#936a25;
+  font-size:clamp(17px,3.6vw,22px);
+  letter-spacing:.025em;
+  margin:0;
+}
+#hero .ganesha-seal{
+  width:clamp(88px,17vw,124px);
+  margin:2px auto;
+  filter:drop-shadow(0 5px 12px rgba(80,28,38,.12));
+}
+#hero .diya{font-size:clamp(26px,5vw,34px);margin:0}
+#hero .eyebrow{
+  color:#8a6429;
+  font-size:clamp(15px,3.1vw,19px);
+  margin:0;
+}
+#hero .guest{
+  display:inline-block;
+  padding:5px 14px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(255,255,255,.82);
+  color:var(--maroon);
+}
+#hero .names{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  width:100%;
+  margin:4px 0 0;
+  font-family:'Tiro Devanagari Marathi','Mukta',serif;
+  font-size:clamp(46px,10.5vw,76px);
+  line-height:1.28;
+  font-weight:600;
+  color:var(--maroon);
+  background:none;
+  -webkit-text-fill-color:var(--maroon);
+  animation:none;
+  overflow:visible;
+}
+#hero .names span{
+  display:block;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  animation:none!important;
+  -webkit-text-fill-color:var(--maroon);
+  color:var(--maroon);
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+#hero .names .amp{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,4vw,29px);
+  line-height:1.15;
+  color:var(--gold);
+  -webkit-text-fill-color:var(--gold);
+  margin:0;
+}
+#hero .when{
+  max-width:560px;
+  margin:4px auto 0;
+  color:#57303a;
+  font-size:clamp(16px,3.4vw,21px);
+  line-height:1.55;
+  opacity:1!important;
+  animation:none!important;
+}
+#hero #cd{
+  opacity:1!important;
+  animation:none!important;
+  margin-top:7px;
+}
+#hero .cd{gap:8px;margin-top:0}
+#hero .cd div{
+  min-width:62px;
+  padding:7px 9px;
+  background:#fffdf8;
+  border:1px solid #dec58e;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(74,22,39,.06);
+}
+#hero .cd b{font-family:'Cormorant Garamond',serif;font-size:25px;color:var(--maroon)}
+#hero .cd small{font-size:12px;color:var(--soft)}
+#hero .done{
+  margin:7px auto 0;
+  max-width:620px;
+  color:var(--maroon);
+  font-family:'Tiro Devanagari Marathi','Mukta',serif;
+  font-size:clamp(18px,3.8vw,23px);
+  line-height:1.55;
+}
+#hero .btns{
+  opacity:1!important;
+  animation:none!important;
+  margin:8px auto 0;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+.btn{
+  border-radius:999px;
+  min-height:43px;
+  padding:9px 17px;
+  font-family:'Mukta','Noto Sans Devanagari',sans-serif;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:0;
+  box-shadow:none;
+}
+.btn.fill{
+  background:var(--maroon);
+  color:#fffaf0;
+  border:1px solid var(--maroon);
+}
+.btn.line{
+  background:#fffdf8;
+  color:var(--maroon);
+  border:1px solid #c8a45d;
+}
+#hero .scroll{display:none}
+
+/* Shorter section rhythm and consistent cards */
+section{
+  width:min(100%,1040px);
+  padding:clamp(38px,5.5vw,62px) clamp(16px,4vw,26px);
+}
+.eyebrow{color:#946d2d;letter-spacing:.045em;font-size:15px}
+.orn{color:#bd9348;margin:7px auto 14px}
+.bless{
+  max-width:720px;
+  margin:0 auto 20px;
+  color:#65444d;
+  font-size:clamp(16px,2.5vw,18px);
+}
+.person,.venue,.sched,.sc,.contact-panel,.tools-card,.rsvp{
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 8px 22px rgba(74,22,39,.065);
+}
+.person{background:linear-gradient(145deg,#fffdf8,#f8eedc)}
+.person h3{font-size:clamp(30px,5vw,43px);color:var(--maroon)}
+.person p{font-size:15px;color:#654b52}
+.heart{color:#a52d4d}
+.venue,.sched,.sc,.contact-panel,.tools-card,.rsvp{background:#fffdf8}
+.contact-card{
+  background:#fffaf0;
+  border:1px solid #e3cf9f;
+  border-radius:16px;
+}
+.contact-card strong{font-family:'Cormorant Garamond',serif;color:var(--maroon)}
+#nav{
+  background:rgba(126,29,58,.97);
+  box-shadow:0 3px 14px rgba(55,12,27,.12);
+}
+#nav .brand{font-family:'Tiro Devanagari Marathi',serif}
+#nav a{font-family:'Mukta',sans-serif}
+#music,#top{
+  background:var(--maroon);
+  color:#fffaf0;
+  border:2px solid #e4c77f;
+}
+
+/* Remove overly busy floating decoration on small screens */
+@media(max-width:600px){
+  #hero{
+    min-height:100svh;
+    padding:76px 15px 34px;
+  }
+  #hero .torana{height:42px}
+  #hero .hero-in{gap:7px}
+  #hero .ganesha-seal{width:92px}
+  #hero .names{font-size:clamp(43px,12vw,60px);line-height:1.3}
+  #hero .when{font-size:16px}
+  #hero .btns{display:grid;grid-template-columns:1fr 1fr;width:min(100%,390px)}
+  #hero .btns .btn{width:100%;padding:8px 7px;font-size:14px}
+  #hero .cd div{min-width:57px;padding:6px 7px}
+  #hero .cd b{font-size:22px}
+  section{padding:40px 16px}
+  .couple{gap:18px}
+  .person{margin-top:24px!important}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:360px){
+  #hero .names{font-size:42px}
+  #hero .ganesha-seal{width:82px}
+  #hero .btns{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* Gentle motion only: names stay visible even if animation is disabled */
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#hero .ganesha-seal{animation:softFloat 5s ease-in-out infinite}
+
 </style>
 </head>
 <body>
@@ -608,7 +882,7 @@ if(guest)$('rn').value=guest;
 // countdown
 function tick(){
   var d=target-Date.now(),b=$('cd');
-  if(d<=0){b.innerHTML='<p class="done">'+(lang==='mr'?'शुभविवाह सोहळा संपन्न झाला — आशीर्वादाबद्दल धन्यवाद 🙏':'The wedding has been celebrated. Thank you for your blessings 🙏')+'</p>';return false}
+  if(d<=0){b.innerHTML='<p class="done">'+(lang==='mr'?'विवाहसोहळा मंगलमयरीत्या संपन्न झाला. आपल्या शुभाशीर्वादांबद्दल मनःपूर्वक धन्यवाद! 🙏':'The wedding has been celebrated. Thank you for your blessings 🙏')+'</p>';return false}
   var n=lang==='mr'?mr:String,L=lang==='mr'?['दिवस','तास','मिनिटे','सेकंद']:['Days','Hours','Mins','Secs'];
   var v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
   var old=window.__pv||[];window.__pv=v;b.innerHTML='<div class="cd">'+v.map(function(x,i){return '<div><b'+(old.length&&old[i]!==x?' class="fl"':'')+'>'+n(x)+'</b><small>'+L[i]+'</small></div>'}).join('')+'</div>';return true}
