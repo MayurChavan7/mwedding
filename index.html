@@ -604,6 +604,276 @@ section{
 @keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 #hero .ganesha-seal{animation:softFloat 5s ease-in-out infinite}
 
+
+/* ===== Cohesive wedding palette and couple-first hero ===== */
+:root{
+  --bg:#fbf6ee;
+  --bg2:#f3e8dc;
+  --ink:#38212d;
+  --soft:#705866;
+  --maroon:#54263f;
+  --gold:#b18a4c;
+  --gold2:#dfc99d;
+  --card:#fffdf9;
+  --line:#e6d8c6;
+  --shadow:rgba(65,34,52,.10);
+  --rose:#a94e66;
+}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Mukta','Noto Sans Devanagari',sans-serif;
+}
+#hero{
+  background:
+    radial-gradient(ellipse at 50% 40%,rgba(223,201,157,.22),transparent 52%),
+    linear-gradient(180deg,#fbf6ee 0%,#fffdf9 56%,#f5ece2 100%);
+}
+#hero .shree{color:#9a7742}
+#hero .eyebrow{color:#866744}
+#hero .mandala{color:#a98a5c;opacity:.055}
+#hero .torana{filter:saturate(.72) sepia(.12);opacity:.88}
+#hero .names{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(9px,2.6vw,24px);
+  width:100%;
+  margin:7px 0 2px;
+  white-space:nowrap;
+  font-family:'Tiro Devanagari Marathi','Mukta',serif;
+  font-size:clamp(35px,8.7vw,66px);
+  line-height:1.55;
+  font-weight:600;
+  letter-spacing:0;
+  overflow:visible;
+}
+#hero .names .a,
+#hero .names .b{
+  display:inline-block;
+  flex:0 1 auto;
+  min-width:0;
+  white-space:nowrap;
+  color:var(--maroon)!important;
+  -webkit-text-fill-color:var(--maroon)!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  animation:none!important;
+  text-shadow:0 2px 0 rgba(255,255,255,.75);
+}
+#hero .names .b{color:#7b354f!important;-webkit-text-fill-color:#7b354f!important}
+#hero .names .heart-mark{
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  width:clamp(30px,6vw,46px);
+  height:clamp(30px,6vw,46px);
+  margin:0;
+  border-radius:50%;
+  color:#fff8f2;
+  -webkit-text-fill-color:#fff8f2;
+  background:linear-gradient(145deg,#bd6a78,#8e3e58);
+  border:2px solid #d6b77e;
+  box-shadow:0 5px 14px rgba(117,48,72,.2);
+  font-family:Arial,sans-serif;
+  font-size:clamp(17px,3.4vw,24px);
+  line-height:1;
+  text-shadow:none;
+  animation:heartBeat 2.4s ease-in-out infinite;
+}
+@keyframes heartBeat{
+  0%,100%{transform:scale(1)}
+  8%{transform:scale(1.09)}
+  16%{transform:scale(1)}
+  24%{transform:scale(1.06)}
+  32%{transform:scale(1)}
+}
+#hero .when{color:#4f3341}
+#hero .cd div{border-color:#ddcba9;background:#fffdf9}
+#hero .cd b{color:var(--maroon)}
+.btn.fill{
+  background:var(--maroon);
+  border-color:var(--maroon);
+  color:#fffaf4;
+}
+.btn.line{
+  background:#fffdf9;
+  border-color:#c9ad7b;
+  color:var(--maroon);
+}
+.btn.fill:hover{background:#6c3450}
+.btn.line:hover{background:#f4eadd}
+#nav{background:rgba(84,38,63,.97)}
+#music,#top{background:var(--maroon);border-color:#d8bd8b;color:#fffaf4}
+.person,.venue,.sched,.sc,.contact-panel,.tools-card,.rsvp{
+  background:linear-gradient(150deg,#fffdf9,#faf2e8);
+  border-color:var(--line);
+  box-shadow:0 9px 24px rgba(65,34,52,.065);
+}
+.person h3{color:var(--maroon)}
+.heart{color:var(--rose)}
+.contact-card{background:#fcf7ef;border-color:#dfcfb3}
+.contact-card strong{color:var(--maroon)}
+.orn{color:#b18a4c}
+.eyebrow{color:#927144}
+#hero .ganesha-seal{filter:drop-shadow(0 6px 13px rgba(75,39,56,.13))}
+#hero .diya{filter:saturate(.72)}
+#venue .btns{justify-content:center;flex-wrap:wrap}
+#copyDetails{border-style:dashed}
+
+/* Compact responsive name lockup */
+@media(max-width:520px){
+  #hero .names{
+    gap:clamp(6px,2vw,12px);
+    font-size:clamp(32px,9.2vw,47px);
+    line-height:1.65;
+    letter-spacing:-.02em;
+  }
+  #hero .names .heart-mark{
+    width:30px;height:30px;font-size:16px;border-width:1.5px;
+  }
+  #hero .hero-in{gap:6px}
+  #hero .ganesha-seal{width:86px}
+  #hero .btns{grid-template-columns:1fr 1fr}
+  #venue .btns{display:flex;flex-direction:column;align-items:stretch}
+  #venue .btns .btn{width:100%}
+}
+@media(max-width:360px){
+  #hero .names{font-size:clamp(29px,8.8vw,34px);gap:5px}
+  #hero .names .heart-mark{width:26px;height:26px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #hero .names .heart-mark{animation:none}
+}
+
+
+/* ===== Header redesign: rich plum + champagne, readable navigation ===== */
+:root{
+  --nav-plum:#482337;
+  --nav-plum-2:#603047;
+  --nav-cream:#fffaf2;
+  --nav-champagne:#e4c991;
+  --nav-rose:#d9a0a8;
+}
+#nav{
+  min-height:58px;
+  padding:calc(9px + env(safe-area-inset-top,0px)) clamp(14px,3vw,34px) 9px;
+  gap:clamp(10px,1.7vw,22px);
+  background:linear-gradient(105deg,var(--nav-plum) 0%,#573047 52%,#482337 100%)!important;
+  border-bottom:1px solid rgba(228,201,145,.62)!important;
+  box-shadow:0 5px 20px rgba(48,22,37,.17);
+  backdrop-filter:blur(14px);
+}
+#nav .brand{
+  color:var(--nav-champagne)!important;
+  font-family:'Tiro Devanagari Marathi','Mukta',serif;
+  font-size:21px;
+  font-weight:600;
+  letter-spacing:.02em;
+  padding:2px 8px;
+}
+#nav .links{
+  align-items:center;
+  gap:clamp(2px,.5vw,8px);
+  min-width:0;
+  scrollbar-width:none;
+}
+#nav .links a{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:6px clamp(9px,1.1vw,15px);
+  border-radius:999px;
+  color:rgba(255,250,242,.88)!important;
+  font-family:'Mukta','Noto Sans Devanagari',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.2;
+  text-decoration:none;
+  transition:background .22s ease,color .22s ease,transform .22s ease;
+}
+#nav .links a:hover{
+  color:var(--nav-cream)!important;
+  background:rgba(255,250,242,.12)!important;
+  transform:translateY(-1px);
+}
+#nav .links a.act{
+  color:#4b2939!important;
+  background:linear-gradient(135deg,#f1dfb9,#d9bd82)!important;
+  box-shadow:0 2px 8px rgba(20,10,15,.12);
+}
+#nav .links a.act:hover{color:#4b2939!important}
+#nav #theme,#nav #lang{
+  flex:0 0 auto;
+  min-width:40px;
+  min-height:36px;
+  padding:5px 13px;
+  border:1px solid rgba(228,201,145,.78)!important;
+  border-radius:999px;
+  color:var(--nav-cream)!important;
+  background:rgba(255,250,242,.07)!important;
+  font-family:'Mukta',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  line-height:1;
+  transition:background .2s ease,border-color .2s ease;
+}
+#nav #theme:hover,#nav #lang:hover{
+  color:#4b2939!important;
+  background:var(--nav-champagne)!important;
+  border-color:var(--nav-champagne)!important;
+}
+#nav a:focus-visible,#nav button:focus-visible{
+  outline:2px solid #f4dfb2;
+  outline-offset:3px;
+}
+@media(max-width:900px){
+  #nav{gap:8px;padding-left:12px;padding-right:12px}
+  #nav .brand{font-size:18px}
+  #nav .links a{font-size:13px;padding-inline:9px}
+}
+@media(max-width:640px){
+  #nav{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-rows:auto auto;
+    gap:5px 8px;
+    padding:calc(7px + env(safe-area-inset-top,0px)) 10px 7px;
+  }
+  #nav .brand{
+    display:block!important;
+    grid-column:1;
+    grid-row:1;
+    font-size:18px;
+  }
+  #nav .links{
+    grid-column:1/-1;
+    grid-row:2;
+    width:100%;
+    justify-content:flex-start;
+    overflow-x:auto;
+    padding:2px 1px 3px;
+    scroll-padding-inline:10px;
+  }
+  #nav .links a{
+    flex:0 0 auto;
+    min-height:32px;
+    font-size:13px;
+    padding:5px 11px;
+  }
+  #nav #theme{grid-column:2;grid-row:1}
+  #nav #lang{grid-column:3;grid-row:1}
+}
+@media(prefers-reduced-motion:reduce){
+  #nav *,#nav *::before,#nav *::after{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -672,7 +942,7 @@ section{
     <div class="diya" aria-hidden="true">🪔</div>
     <div class="eyebrow" data-i="inv">आपले सहर्ष स्वागत आहे</div>
     <div class="guest" id="guest" hidden></div>
-    <h1 class="names"><span class="a" data-i="n_k">कैलाश</span><span class="amp">&amp;</span><span class="b" data-i="n_a">आरती</span></h1>
+    <h1 class="names" aria-label="कैलाश आणि आरती"><span class="a" data-i="n_k">कैलाश</span><span class="heart-mark" aria-hidden="true">♥</span><span class="b" data-i="n_a">आरती</span></h1>
     <p class="when" id="when"></p>
     <div id="cd"></div>
     <div class="btns">
@@ -738,7 +1008,7 @@ section{
   <div class="venue rv">
     <div class="yatra" style="font-size:44px" aria-hidden="true">📍</div>
     <p class="addr" id="addr" data-i="addr">किस्मत नगर, लालमाती ४ नं. गेट, बंगालीपुरा, अ‍ॅन्टॉप हिल, मुंबई - ३७.</p>
-    <div class="btns"><a class="btn fill" id="map" target="_blank" rel="noopener" data-i="dir">🧭 मार्ग पाहा</a><button class="btn line" id="copy" data-i="copy">⧉ पत्ता कॉपी करा</button></div>
+    <div class="btns"><a class="btn fill" id="map" target="_blank" rel="noopener" data-i="dir">🧭 मार्ग पाहा</a><button class="btn line" id="copy" data-i="copy">⧉ पत्ता कॉपी करा</button><button class="btn line" id="copyDetails" data-i="copyDetails">✦ कार्यक्रमाची माहिती कॉपी करा</button></div>
   </div>
   <div class="info rv">
     <details><summary data-i="q1">येथे कसे पोहोचाल?</summary><p data-i="a1">“मार्ग पाहा” बटण दाबल्यास Google Maps मध्ये थेट मार्ग उघडेल. जवळचे रेल्वे स्थानक व बस थांबा याबद्दल यजमानांना विचारू शकता.</p></details>
@@ -833,7 +1103,7 @@ pk:"Grandson of late Sampat Jagu Phadtare and second son of late Shivaji Sampat 
 pa:"Granddaughter of late Mahadev Harichandra Madane and eldest daughter of Shri. Prakash Mahadev Madane, Malshiras, Dist. Solapur.",
 tog:"With your family and friends, please join us and bless the couple. This is our humble request.",
 s2e:"WE AWAIT YOUR PRESENCE",s2:"Wedding Celebrations",s3e:"CHERISHED MOMENTS",s3:"Our Sweet Story",s4e:"WHERE?",s4:"Wedding Venue",
-addr:"Kismat Nagar, Lalmati Gate No. 4, Bangalipura, Antop Hill, Mumbai - 37.",dir:"🧭 Get directions",copy:"⧉ Copy address",
+addr:"Kismat Nagar, Lalmati Gate No. 4, Bangalipura, Antop Hill, Mumbai - 37.",dir:"🧭 Get directions",copy:"⧉ Copy address",copyDetails:"✦ Copy wedding details",
 q1:"How to reach?",a1:"The directions button opens the route in Google Maps. Ask the hosts for the nearest station and bus stop.",
 q2:"Parking & stay",a2:"Parking nearby is limited, so public transport is advised. Let us know in advance if out-of-town guests need accommodation.",
 q3:"Dress code",a3:"Traditional wear is most welcome: paithani, nauvari saree, feta, dhoti-kurta.",q4:"Contact",a4:"For any query, reach us on WhatsApp through the RSVP form below.",
@@ -897,6 +1167,28 @@ $('share').onclick=function(){
   if(navigator.share){navigator.share(data).catch(function(){})}
   else{var a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(data.text+' '+data.url);a.target='_blank';a.rel='noopener';a.click()}};
 $('copy').onclick=function(){var t=$('addr').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(lang==='mr'?'पत्ता कॉपी केला ✓':'Address copied ✓')}).catch(function(){toast(t)})};
+
+$('copyDetails').onclick=function(){
+  var details = [
+    lang==='mr'?'॥ श्री गणेशाय नमः ॥':'With the blessings of Lord Ganesha',
+    lang==='mr'?'कैलाश ♥ आरती यांचा शुभविवाह':'Kailash ♥ Aarti Wedding',
+    lang==='mr'?'दिनांक: ':'Date: ' + '',
+    $('when').innerText,
+    lang==='mr'?'स्थळ: ':'Venue: ',
+    $('addr').innerText,
+    lang==='mr'?'मार्ग: ':'Directions: ',
+    'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.mapsQuery),
+    lang==='mr'?'संपर्क: 9309947178 / 73509 29229':'Contact: 9309947178 / 73509 29229',
+    lang==='mr'?'निमंत्रण: ':'Invitation: ',
+    location.href
+  ].join('\n');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(details).then(function(){
+      toast(lang==='mr'?'कार्यक्रमाची संपूर्ण माहिती कॉपी झाली ✓':'Wedding details copied ✓');
+    }).catch(function(){toast(details)});
+  }else{toast(details)}
+};
+
 
 // ===== v3: dummy illustrations =====
 function svgU(inner,w,h,c1,c2){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="'+w+'" height="'+h+'" fill="url(#g)"/>'+inner+'</svg>')}
