@@ -874,6 +874,36 @@ body{
   #nav *,#nav *::before,#nav *::after{transition:none!important}
 }
 
+
+/* ===== Compact guest guide and curated three-photo gallery ===== */
+#guest-guide{padding-top:clamp(38px,5vw,58px);padding-bottom:clamp(38px,5vw,58px)}
+.guide-intro{max-width:650px;margin:0 auto 22px;color:var(--soft);text-align:center}
+.guest-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(100%,920px);margin:0 auto}
+.guide-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:218px;padding:22px 20px;color:var(--ink);text-decoration:none;text-align:left;background:linear-gradient(150deg,#fffdf9,#f8efe4);border:1px solid var(--line);border-radius:19px;box-shadow:0 8px 22px rgba(65,34,52,.055);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.guide-card:hover{transform:translateY(-4px);border-color:#c8ad7b;box-shadow:0 14px 28px rgba(65,34,52,.10)}
+.guide-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:var(--maroon);background:#f1e5d5;border:1px solid #e5d2b2;font-size:23px}
+.guide-kicker{color:#987746;font-size:12px;font-weight:700;letter-spacing:.09em}
+.guide-card strong{color:var(--maroon);font-family:'Tiro Devanagari Marathi','Mukta',serif;font-size:20px;line-height:1.35}
+.guide-card small{color:var(--soft);font-size:14px;line-height:1.6}
+.guide-card em{margin-top:auto;color:var(--maroon);font-style:normal;font-size:14px;font-weight:700}
+#gallery .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px);width:min(100%,920px);margin:22px auto 0}
+#gallery .gal figure{position:relative;overflow:hidden;aspect-ratio:4/5;min-width:0;margin:0;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#f7ead7,#fffaf2);box-shadow:0 10px 25px rgba(65,34,52,.09);cursor:zoom-in}
+#gallery .gal figure img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+#gallery .gal figure:hover img{transform:scale(1.045)}
+#gallery .gal figure figcaption{position:absolute;inset:auto 0 0;padding:34px 14px 13px;color:#fffaf2;font-size:15px;font-weight:700;text-align:left;background:linear-gradient(transparent,rgba(48,23,39,.78))}
+#gallery .dumb{max-width:620px;margin:14px auto 0;color:var(--soft);text-align:center;font-size:13px}
+@media(max-width:700px){
+ .guest-guide-grid{grid-template-columns:1fr;gap:11px;max-width:520px}
+ .guide-card{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:13px;min-height:0;padding:15px}
+ .guide-icon{grid-column:1;grid-row:1/4}
+ .guide-kicker,.guide-card strong,.guide-card small,.guide-card em{grid-column:2}
+ .guide-card strong{font-size:18px}.guide-card small{font-size:13px}
+ #gallery .gal{gap:10px}
+ #gallery .gal figure{border-radius:14px;aspect-ratio:3/4}
+ #gallery .gal figure figcaption{font-size:12px;padding:25px 8px 9px}
+}
+@media(max-width:380px){#gallery .gal{gap:7px}#gallery .gal figure{border-radius:11px}#gallery .gal figure figcaption{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -887,7 +917,7 @@ body{
 <nav id="nav" aria-label="Sections">
   <span class="brand yatra">के ♥ आ</span>
   <div class="links">
-    <a href="#couple" data-i="n1">वधू-वर</a><a href="#events" data-i="n2">कार्यक्रम</a><a href="#gallery" data-i="n3">फोटो</a><a href="#venue" data-i="n4">स्थळ</a><a href="#guest-tools" data-i="n7">निमंत्रण लिंक</a><a href="#wishes" data-i="n6">शुभेच्छा</a><a href="#rsvp" data-i="n5">RSVP</a>
+    <a href="#couple" data-i="n1">वधू-वर</a><a href="#events" data-i="n2">कार्यक्रम</a><a href="#gallery" data-i="n3">फोटो</a><a href="#venue" data-i="n4">स्थळ</a><a href="#guest-guide" data-i="n7">पाहुण्यांची माहिती</a><a href="#wishes" data-i="n6">शुभेच्छा</a><a href="#rsvp" data-i="n5">RSVP</a>
   </div>
   <button id="theme" aria-label="Theme">◐</button><button id="lang" aria-label="Language">EN</button>
 </nav>
@@ -946,9 +976,7 @@ body{
     <p class="when" id="when"></p>
     <div id="cd"></div>
     <div class="btns">
-      <a class="btn fill" id="cal" target="_blank" rel="noopener" data-i="cal">📅 दिनांक जतन करा</a>
-      <button class="btn line" id="share" data-i="share">↗ निमंत्रण शेअर करा</button>
-      <button class="btn line" id="ics" data-i="ics">⬇ .ics</button><button class="btn line" type="button" id="printInvite" data-i="printInvite">🖨️ Print</button>
+      <button class="btn fill" id="share" data-i="share">↗ निमंत्रण शेअर करा</button>
     </div>
   </div>
   <div class="scroll" aria-hidden="true">⌄</div>
@@ -1027,16 +1055,30 @@ body{
   </div>
 </section>
 
-<section id="guest-tools">
-  <p class="eyebrow rv" data-i="toolsEyebrow">पाहुण्यांसाठी खास</p>
-  <h2 class="rv" data-i="toolsTitle">तुमचे वैयक्तिक निमंत्रण</h2>
+<section id="guest-guide">
+  <p class="eyebrow rv" data-i="guideEyebrow">पाहुण्यांसाठी उपयुक्त माहिती</p>
+  <h2 class="rv" data-i="guideTitle">आपल्या सोयीसाठी</h2>
   <div class="orn rv">❖</div>
-  <div class="tools-card rv">
-    <p data-i="toolsDesc">पाहुण्याचे नाव नमूद करून त्यांच्यासाठी खास निमंत्रण लिंक तयार करा आणि ती WhatsApp द्वारे पाठवा.</p>
-    <label class="tool-label"><span data-i="guestNameLabel">पाहुण्याचे नाव</span><input id="guestNameInput" maxlength="40" placeholder="उदा. देशमुख कुटुंब"></label>
-    <div class="btns"><button class="btn fill" id="makeGuestLink" type="button" data-i="makeLink">लिंक तयार करा</button><button class="btn line" id="copyPageLink" type="button" data-i="copyLink">निमंत्रण लिंक कॉपी करा</button></div>
-    <p class="generated-link" id="generatedLink" aria-live="polite"></p>
-    <div class="qr-wrap"><img id="inviteQr" alt="Invitation QR code" loading="lazy"><small data-i="qrCaption">तयार झालेली वैयक्तिक लिंक पाहुण्यांना पाठवा.</small></div>
+  <p class="guide-intro rv" data-i="guideIntro">विवाहसोहळ्याला येण्यापूर्वी आवश्यक माहिती एका ठिकाणी.</p>
+  <div class="guest-guide-grid">
+    <a class="guide-card rv" href="#events">
+      <span class="guide-icon">🪔</span><span class="guide-kicker" data-i="guideOneKicker">कार्यक्रम</span>
+      <strong data-i="guideOneTitle">कार्यक्रमाचे वेळापत्रक</strong>
+      <small data-i="guideOneText">विवाहसोहळा व इतर कार्यक्रमांची वेळ पाहा.</small>
+      <em data-i="guideOneAction">वेळापत्रक पाहा →</em>
+    </a>
+    <a class="guide-card rv" href="#venue">
+      <span class="guide-icon">📍</span><span class="guide-kicker" data-i="guideTwoKicker">स्थळ</span>
+      <strong data-i="guideTwoTitle">विवाहस्थळ व मार्ग</strong>
+      <small data-i="guideTwoText">पत्ता पाहा आणि Google Maps मध्ये मार्ग उघडा.</small>
+      <em data-i="guideTwoAction">स्थळाची माहिती →</em>
+    </a>
+    <a class="guide-card rv" href="#rsvp">
+      <span class="guide-icon">💌</span><span class="guide-kicker" data-i="guideThreeKicker">आपला प्रतिसाद</span>
+      <strong data-i="guideThreeTitle">उपस्थिती कळवा</strong>
+      <small data-i="guideThreeText">आपण येणार आहात का ते WhatsApp द्वारे कळवा.</small>
+      <em data-i="guideThreeAction">RSVP करा →</em>
+    </a>
   </div>
 </section>
 
@@ -1112,13 +1154,13 @@ f1:"Your name",f2:"Attendance",o1:"Will attend",o2:"Cannot attend",f3:"Total gue
 h1:"Hosts",h1t:"Sau. Vaishali<br>Shri. Balasaheb Gunjal<br>and all family & friends.",h2:"Little hosts",h2t:"Shibani, Payal, Madhi, Trishna, Chetna, Tanisha, Simran, Rajveer, Priyanka, Sanjay, Aditya, Om, Manish, Darshan, Shravan",
 foot:"We eagerly await your presence 🙏"};
 Object.assign(EN,{bl:"By God's grace, a joyous celebration is planned in our families. Your presence will make it even more special.",tog:"With your family and friends, please join us and bless the couple. This is our humble request.",thx:"Thank you! Your reply is noted.",
-n6:"Wishes",ics:"⬇ .ics",st_e:"THE JOURNEY OF LOVE",st:"Our Love Story",s1t:"First Meeting",s1d:"A simple meeting through family acquaintances, where two hearts connected.",s2t:"Heartfelt Talks",s2d:"Conversations, meetings and a beautiful journey of understanding each other.",s3t:"Engagement",s3d:"With both families' blessings, the relationship was made official.",s4t:"The Wedding Knot",s4d:"The auspicious beginning of a bond for seven lifetimes.",
+n6:"Wishes",n7:"Guest Guide",st_e:"THE JOURNEY OF LOVE",st:"Our Love Story",s1t:"First Meeting",s1d:"A simple meeting through family acquaintances, where two hearts connected.",s2t:"Heartfelt Talks",s2d:"Conversations, meetings and a beautiful journey of understanding each other.",s3t:"Engagement",s3d:"With both families' blessings, the relationship was made official.",s4t:"The Wedding Knot",s4d:"The auspicious beginning of a bond for seven lifetimes.",
 w_e:"SHOWER OF WISHES",w_t:"Wishes Wall",bb:"🙏 Give blessings",bcl:"blessings received",wl:"Your wish",wsend:"Pin my wish",wnote:"Wishes are saved on your phone.",upib:"🎁 Send shagun / gift",
 contactEyebrow:"NEED ANY HELP?",contactTitle:"Get in Touch",contactDesc:"For wedding-related questions, directions or other details, please contact us.",
 contactOne:"Contact Number 1",contactTwo:"Contact Number 2",call:"Call",whatsapp:"WhatsApp",
 toolsEyebrow:"A SPECIAL TOUCH FOR GUESTS",toolsTitle:"Your Personal Invitation",toolsDesc:"Enter a guest name to create a personalised invitation link and share it with your family and friends.",
 guestNameLabel:"Guest name",makeLink:"Create personal link",copyLink:"Copy invitation link",qrCaption:"Scan this QR code to open the invitation.",
-contactChoiceLabel:"Send RSVP to",n7:"Personal Link",printInvite:"🖨️ Print"});
+contactChoiceLabel:"Send RSVP to",guideEyebrow:"HELPFUL INFORMATION FOR GUESTS",guideTitle:"A Little Guide for Your Visit",guideIntro:"Everything you may need before joining the celebration, gathered in one place.",guideOneKicker:"THE CELEBRATION",guideOneTitle:"Wedding Schedule",guideOneText:"Check the timings for the wedding and other ceremonies.",guideOneAction:"View the schedule →",guideTwoKicker:"THE LOCATION",guideTwoTitle:"Venue & Directions",guideTwoText:"View the address and open the route in Google Maps.",guideTwoAction:"Explore the venue →",guideThreeKicker:"YOUR RESPONSE",guideThreeTitle:"Confirm Your Attendance",guideThreeText:"Let the family know if you can join us through WhatsApp.",guideThreeAction:"Send your RSVP →"});
 var EV=[["💍","साखरपुडा समारंभ","Sakharpuda (Engagement)"],["🌼","हळदी समारंभ","Haldi Ceremony"],["🔥","विवाह सोहळा","Wedding Ceremony"],["🍽️","प्रीतिभोज","Wedding Feast"]];
 var lang='mr',mr=function(n){return String(n).replace(/\d/g,function(d){return '०१२३४५६७८९'[d]})};
 var $=function(i){return document.getElementById(i)};
@@ -1159,8 +1201,6 @@ function tick(){
 setInterval(tick,1000);
 
 // calendar / maps / share / copy
-var f=function(d){return d.toISOString().replace(/[-:]|\.\d{3}/g,'')};
-$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Kailash & Aarti Wedding (शुभविवाह)')+'&dates='+f(target)+'/'+f(new Date(target.getTime()+3*36e5))+'&location='+encodeURIComponent(CONFIG.mapsQuery);
 $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.mapsQuery);
 $('share').onclick=function(){
   var data={title:'शुभविवाह – कैलाश & आरती',text:'आपणास कैलाश & आरती यांच्या शुभविवाहाचे सस्नेह निमंत्रण 🙏',url:location.origin+location.pathname};
@@ -1205,7 +1245,7 @@ var ART={
  4:function(){return svgU('<path d="M70 250Q150 350 230 250Z" fill="#92400e"/><ellipse cx="150" cy="250" rx="80" ry="16" fill="#b45309"/><path d="M96 246Q150 190 204 246Z" fill="#facc15"/>'+mg(70,200,20)+mg(230,200,20)+mg(110,160,16)+mg(190,160,16)+mg(150,130,18)+mg(60,320,16)+mg(240,330,16)+'<g fill="#2e7d32"><ellipse cx="40" cy="250" rx="8" ry="26" transform="rotate(30 40 250)"/><ellipse cx="260" cy="250" rx="8" ry="26" transform="rotate(-30 260 250)"/></g>',300,400,'#fef08a','#fdba74')},
  5:function(){var o='';for(var i=0;i<12;i++)o+='<path d="M150 150Q170 110 150 70Q130 110 150 150Z" fill="'+['#dc2626','#f59e0b','#7c3aed','#16a34a'][i%4]+'" opacity=".9" transform="rotate('+i*30+' 150 150)"/>';var o2='';for(var j=0;j<12;j++)o2+='<circle cx="150" cy="40" r="7" fill="#fff" transform="rotate('+j*30+' 150 150)"/>';return svgU('<g transform="translate(0,50)">'+o+o2+'<circle cx="150" cy="150" r="22" fill="#fbbf24" stroke="#92400e" stroke-width="3"/></g><g><ellipse cx="90" cy="360" rx="26" ry="10" fill="#b45309"/><path d="M90 346Q80 330 90 316Q100 330 90 346Z" fill="#fb923c"/><ellipse cx="210" cy="360" rx="26" ry="10" fill="#b45309"/><path d="M210 346Q200 330 210 316Q220 330 210 346Z" fill="#fb923c"/></g>',300,400,'#fde68a','#fda4af')}
 };
-var CAP=[['नवदाम्पत्य','The Couple'],['मंगल कलश','Mangal Kalash'],['मंडप','The Mandap'],['अंगठी','The Rings'],['हळदीचा रंग','Haldi'],['रांगोळी व पणत्या','Rangoli & Diyas']];
+var CAP=[['नवदाम्पत्य','The Couple'],['मंगल कलश','Mangal Kalash'],['मंडप','The Mandap']];
 function PH(i){return CONFIG.photos[i]||(CONFIG.useDummy?ART[i]():'')}
 
 // ===== v3: effects =====
@@ -1239,8 +1279,6 @@ function bc(){$('bc').textContent=lang==='mr'?mr(108+(ls('kab')||0)):108+(ls('ka
 $('bless').onclick=function(){ls('kab',(ls('kab')||0)+1);bc();burst($('bless').getBoundingClientRect().left+60,$('bless').getBoundingClientRect().top,40)};
 $('wf').addEventListener('submit',function(){var t=$('wt').value.trim();if(!t)return;var a=ls('kaw')||[];a.unshift({n:$('wn').value.trim()||(lang==='mr'?'पाहुणे':'Guest'),t:t});ls('kaw',a.slice(0,30));$('wt').value='';wall();burst(innerWidth/2,innerHeight*.6,45);toast(lang==='mr'?'शुभेच्छा लावली 🙏':'Wish pinned 🙏')});
 $('tag').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText('#KailashWedsAarti'):Promise.reject()).then(function(){toast('#KailashWedsAarti ✓')}).catch(function(){toast('#KailashWedsAarti')})};
-$('printInvite').onclick=function(){window.print()};
-$('ics').onclick=function(){var e=new Date(target.getTime()+3*36e5),t='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Kailash & Aarti Wedding\r\nDTSTART:'+f(target)+'\r\nDTEND:'+f(e)+'\r\nLOCATION:'+CONFIG.mapsQuery+'\r\nEND:VEVENT\r\nEND:VCALENDAR',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='wedding.ics';a.click()};
 $('theme').onclick=function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;d.dataset.theme=dark?'light':'dark'};
 
 // portraits
@@ -1252,7 +1290,7 @@ document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 
 // gallery + lightbox
 var gal=$('gal'),lb=$('lb');
-for(var i=0;i<6;i++){var fg=document.createElement('figure');fg.className='rv tilt';fg.style.transitionDelay=(i*.1)+'s';fg.tabIndex=0;var src=PH(i);
+for(var i=0;i<3;i++){var fg=document.createElement('figure');fg.className='rv tilt';fg.style.transitionDelay=(i*.1)+'s';fg.tabIndex=0;var src=PH(i);
   if(src){var im=document.createElement('img');im.src=src;im.alt=CAP[i][1];im.loading='lazy';fg.appendChild(im);var fc=document.createElement('figcaption');fg.appendChild(fc);(function(sr){var o=function(){lb.querySelector('img').src=sr;lb.classList.add('on')};fg.onclick=o;fg.onkeydown=function(e){if(e.key==='Enter')o()}})(src)}
   else{fg.textContent='❀'}
   gal.appendChild(fg);io.observe(fg)}
@@ -1281,28 +1319,6 @@ $('rf').addEventListener('submit',async function(){
 (async function(){try{var u=await claude.use("user"),db=await claude.use("db");if(!u||!db||!(await u.isOwner()))return;var ul=$('glist');
   db.collection("rsvps").onSnapshot(function(sn){ul.hidden=false;ul.innerHTML='<p>Guest list (owner only)</p>';sn.docs.forEach(function(d){var r=d.data(),li=document.createElement('li');li.textContent=r.name+' — '+r.status+' ('+r.guests+')'+(r.msg?' : '+r.msg:'');ul.appendChild(li)})})}catch(e){}})();
 
-
-// Personal invitation link + QR generator (guest name is URL-encoded).
-function currentInviteUrl(name){
-  var u=new URL(window.location.href);
-  u.searchParams.delete('guest');
-  if(name)u.searchParams.set('guest',name);
-  return u.toString();
-}
-$('makeGuestLink').addEventListener('click',function(){
-  var name=$('guestNameInput').value.trim();
-  if(!name){$('guestNameInput').focus();toast(lang==='mr'?'कृपया पाहुण्याचे नाव लिहा':'Please enter a guest name');return}
-  var url=currentInviteUrl(name);
-  $('generatedLink').textContent=url;
-  $('inviteQr').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(url);
-  $('inviteQr').classList.add('ready');
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast(lang==='mr'?'वैयक्तिक लिंक कॉपी झाली ✓':'Personal link copied ✓')}).catch(function(){})}
-});
-$('copyPageLink').addEventListener('click',function(){
-  var url=currentInviteUrl('');
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast(lang==='mr'?'निमंत्रण लिंक कॉपी झाली ✓':'Invitation link copied ✓')}).catch(function(){toast(url)})}
-  else{toast(url)}
-});
 
 // intro + petals
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
